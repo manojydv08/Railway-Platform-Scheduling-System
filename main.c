@@ -8,13 +8,26 @@ struct Train {
     int priority;
 };
 
-
 struct Train queue[50];
 int front = 0, rear = -1;
 
-
 struct Train pq[50];
 int count = 0;
+
+int trainExists(int no) {
+
+    for (int i = front; i <= rear; i++) {
+        if (queue[i].trainNo == no)
+            return 1;
+    }
+
+    for (int i = 0; i < count; i++) {
+        if (pq[i].trainNo == no)
+            return 1;
+    }
+
+    return 0;
+}
 
 void addRegularTrain() {
     if (rear == 49) {
@@ -22,10 +35,18 @@ void addRegularTrain() {
         return;
     }
 
-    rear++;
+    int no;
 
     printf("Enter Train Number: ");
-    scanf("%d", &queue[rear].trainNo);
+    scanf("%d", &no);
+
+    if (trainExists(no)) {
+        printf("Train Number Already Exists!\n");
+        return;
+    }
+
+    rear++;
+    queue[rear].trainNo = no;
 
     printf("Enter Train Name: ");
     scanf(" %29[^\n]", queue[rear].name);
@@ -44,6 +65,11 @@ void addPriorityTrain() {
 
     printf("Enter Train Number: ");
     scanf("%d", &t.trainNo);
+
+    if (trainExists(t.trainNo)) {
+        printf("Train Number Already Exists!\n");
+        return;
+    }
 
     printf("Enter Train Name: ");
     scanf(" %29[^\n]", t.name);
@@ -110,6 +136,8 @@ void displayTrains() {
                queue[i].trainNo, queue[i].name);
     }
 }
+
+
 int main() {
     int choice;
 
